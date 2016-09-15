@@ -39,7 +39,7 @@ Individuals will get a fully portable digital identity which they control and wh
 
 ### Where does the source code come from?
 
-Evernym have developed the source code for Sovrin. The open-source software, called Plenum, that nodes use to run the ledger is hosted right here on Github. 
+Evernym has developed the source code for Sovrin. The open-source software, called Plenum, that nodes use to run the ledger is hosted right here on Github. 
 
 ### What’s in it for Evernym?
 
