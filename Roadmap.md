@@ -1,5 +1,5 @@
 ## Status
-Sovrin was released to the public in September 2016. We are in the early stages of nurturing an open source community around our technology, but we are committed to doing our work "in the open" and to accepting community suggestions and contributions. This page serves as a high level summary of which features we have and what we are currently prioritising.
+Sovrin was released to the public in September 2016. We are in the early stages of nurturing an open source community around our technology, but we are committed to doing our work "in the open" and to accepting community suggestions and contributions. We do not yet publish a formal roadmap, but this page serves as a high level summary of which features we have and what we are currently prioritising.
 
 ## What We Have
 There are several existing features which make Sovrin exciting today:
