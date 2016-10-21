@@ -25,6 +25,6 @@ Our current feature priorities include:
 
 ## Where You Can Help
 There are several ways to get involved:
-* Set up some notes, run through the [Getting Started](https://github.com/sovrin-foundation/sovrin/blob/master/getting-started.md) guide, provide feedback
+* Set up some nodes, run through the [Getting Started](https://github.com/sovrin-foundation/sovrin/blob/master/getting-started.md) guide, provide feedback
 * Check out the [list of "big rocks"](https://github.com/sovrin-foundation/sovrin/projects/1) that need tackling
 * Contribute on the [Forum](http://forum.sovrin.org)
