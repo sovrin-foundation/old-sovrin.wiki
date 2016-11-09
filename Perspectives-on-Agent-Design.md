@@ -17,9 +17,11 @@ It is possible to accomplish tasks on Sovrin without an agent. However, many tas
 Agents can run in many places--on a mobile device possessed by an owner, on a server in a cloud, on a desktop, maybe even in an an on-demand harness like Amazon Lambda... The use cases that they address are broader if they are always on, so we believe that the cloud home is the most natural home in the near term (Alice’s configuration in the diagram above). However, as mobile devices and the IoT advance mesh-based contexts, perhaps that will change.
 
 **About Agencies**
+
 A Sovrin **_agency_** provides SaaS-style agent services to identity owners. Different agencies will offer different features with their agents; they will compete on features and price. Sovrin wants to encourage innovation in agents, and does not want to constrain them unnecessarily. However, there must be a minimum spec that all agents implement (both in terms of functionality and communication); this guarantees that arbitrary agents can interact, and it makes owner data at least partly portable with respect to agents, preventing the most egregious forms of vendor lock-in. This design doc focuses on the least-common-denominator aspects of agent design (the parts that should not vary from vendor to vendor).
 
-**How Much Agents Are Trusted***
+**How Much Agents Are Trusted**
+
 Although agents are trusted to do useful work on behalf of their owners, a general design guideline is that they should not be "trusted third parties" in the cybersecurity sense. That is, their access to the secrets of their owners should be non-existent or at least severely curtailed. In this sense, they are like butlers who carry sealed envelopes on silver platters for their employers: they convey information, and do useful work--but they are kept at arms length, not knowing intimate details. A hacked agent should not be capable of impersonating its owner, absconding with data, or spying.
 
 **Inbound Communication**
