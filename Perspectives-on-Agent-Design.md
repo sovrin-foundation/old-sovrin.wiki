@@ -84,7 +84,8 @@ Agents MAY support the following types of standard interactions:
 
 The exact nature of each of these interactions is not specified in here, but it is fair to assume that each requires an authenticated connection followed by the exchange of one or more messages. Where messages can use text practically, JSON is preferred; binary payloads may be required in some cases. A future design doc will describe these interactions in detail. The format of the docs that is exchanged should be reflected in the semantic versioning of the interfaces.
 
-**Advanced Features***
+**Advanced Features**
+
 In addition to these core and standard behaviors, particular agents may support advanced features that have meaning for their particular identity owners. These behaviors can be added in any fashion that suits the purpose, but supported features SHOULD be discoverable with the standard "Report available interfaces" feature, and should use standard naming and semantic versioning.
 
 Not all agent features are interactions. For example, agents might host an AI that acts on behalf of the owner; they might capture an audit trail of their own activities, or of login attempts by external parties; they might impute reputation to various entities; they might queue and even triage messages for their owner; they might detect patterns of fraud; they might interact with an escrow service...
