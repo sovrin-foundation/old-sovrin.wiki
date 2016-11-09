@@ -1,22 +1,28 @@
-**Perspectives on Agent Design** (rough draft)
-
-**Background**
+**Definition**
 
 A Sovrin **_agent_** is a piece of software that acts as the proxy or servant of an identity owner. Ordinary people can have agents; agents can also be used by owners that are institutions or things (in the IoT sense).
 
+**The Jobs Agents Do**
+
 Agents make it possible to contact another identity owner on the network, and to interact with them using a programmatic API. Agents provide automatable horsepower as well as insulation from direct interaction. This insulation improves privacy, and makes it possible to have some real-time interactions even when an owner is offline. Agents may also participate in secret-sharing schemes and mix network routing to add security and robustness features to the Sovrin ecosystem.
+
+**Living Without**
 
 It is possible to accomplish tasks on Sovrin without an agent. However, many tasks have drastically better performance, scale, and usability if agents are involved. Without an agent, a university might hire humans to manually update thousands of student transcript claims on Sovrin at the end of each semester, and might further task these humans with writing emails to notify their students about the updated claims. With an agent, a university might dump new transcripts to a folder, and let all the details of updating claims and notifying the student body unfold on autopilot, with the agent’s help.
 
 ![agents in sovrin](https://github.com/sovrin-foundation/sovrin/raw/master/docs/agents-in-sovrin.png)
 
+**Where Agents Run**
+
 Agents can run in many places--on a mobile device possessed by an owner, on a server in a cloud, on a desktop, maybe even in an an on-demand harness like Amazon Lambda... The use cases that they address are broader if they are always on, so we believe that the cloud home is the most natural home in the near term (Alice’s configuration in the diagram above). However, as mobile devices and the IoT advance mesh-based contexts, perhaps that will change.
 
+**About Agencies**
 A Sovrin **_agency_** provides SaaS-style agent services to identity owners. Different agencies will offer different features with their agents; they will compete on features and price. Sovrin wants to encourage innovation in agents, and does not want to constrain them unnecessarily. However, there must be a minimum spec that all agents implement (both in terms of functionality and communication); this guarantees that arbitrary agents can interact, and it makes owner data at least partly portable with respect to agents, preventing the most egregious forms of vendor lock-in. This design doc focuses on the least-common-denominator aspects of agent design (the parts that should not vary from vendor to vendor).
 
+**How Much Agents Are Trusted***
 Although agents are trusted to do useful work on behalf of their owners, a general design guideline is that they should not be "trusted third parties" in the cybersecurity sense. That is, their access to the secrets of their owners should be non-existent or at least severely curtailed. In this sense, they are like butlers who carry sealed envelopes on silver platters for their employers: they convey information, and do useful work--but they are kept at arms length, not knowing intimate details. A hacked agent should not be capable of impersonating its owner, absconding with data, or spying.
 
-**Communication**
+**Inbound Communication**
 
 Agents need to be externally callable. A natural way to do that would be over a RESTful web service interface, but there are other options as well (e.g., a message queue-oriented approach, raw sockets with a custom protocol, etc). The choice of mechanism here cannot be left up to free variation, because agent interop is necessary for the ecosystem to deliver significant value.
 
@@ -24,8 +30,10 @@ Because agents are vital to many trusted interactions, the mechanism we choose m
 
 We are actively investigating several solutions, and will report back to the community in short order with a proposal backed by a thoughtful analysis. In the meantime, assume something like a RESTful web service interface of https, with a bookmark in that decision. Where "http" and “https” are used in this doc, please remember the bookmark.
 
+**Outbound Push***
 Agents also typically provide outbound push notification features that allow them to reach their owners. Different push notification mechanisms are possible, including push that reaches mobile devices over mobile networks (common when owners are humans), push that’s web service based (common when owners are IoT devices or institutions), push that uses email, push that uses snail mail, and so forth. The general agent spec does not constrain how these mechanisms work, except to say that they need to maintain the same level of security as other parts of the system.
 
+**Other Parties***
 Agents will commonly communicate with one another. They may also be contacted by code that is not sovrin-centric; such code may have a variety of purposes and a variety of behavioral and design constraints. Agents should always be designed for robustness and security in these communications; they cannot assume that they will only be contacted by trustworthy parties.
 
 **Endpoints**
@@ -70,8 +78,9 @@ Agents MAY support the following types of standard interactions:
 
 * *Configure Shamir secret sharing*
 
-The exact nature of each of these interactions is not specified in this high-level design, but it is fair to assume that each requires an authenticated connection followed by the exchange of one or more messages. Where messages can use text practically, JSON is preferred; binary payloads may be required in some cases. A future design doc will describe these interactions in detail. The format of the docs that is exchanged should be reflected in the semantic versioning of the interfaces.
+The exact nature of each of these interactions is not specified in here, but it is fair to assume that each requires an authenticated connection followed by the exchange of one or more messages. Where messages can use text practically, JSON is preferred; binary payloads may be required in some cases. A future design doc will describe these interactions in detail. The format of the docs that is exchanged should be reflected in the semantic versioning of the interfaces.
 
+**Advanced Features***
 In addition to these core and standard behaviors, particular agents may support advanced features that have meaning for their particular identity owners. These behaviors can be added in any fashion that suits the purpose, but supported features SHOULD be discoverable with the standard "Report available interfaces" feature, and should use standard naming and semantic versioning.
 
 Not all agent features are interactions. For example, agents might host an AI that acts on behalf of the owner; they might capture an audit trail of their own activities, or of login attempts by external parties; they might impute reputation to various entities; they might queue and even triage messages for their owner; they might detect patterns of fraud; they might interact with an escrow service...
