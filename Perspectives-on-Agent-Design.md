@@ -32,10 +32,12 @@ Because agents are vital to many trusted interactions, the mechanism we choose m
 
 We are actively investigating several solutions, and will report back to the community in short order with a proposal backed by a thoughtful analysis. In the meantime, assume something like a RESTful web service interface of https, with a bookmark in that decision. Where "http" and “https” are used in this doc, please remember the bookmark.
 
-**Outbound Push***
+**Outbound Push**
+
 Agents also typically provide outbound push notification features that allow them to reach their owners. Different push notification mechanisms are possible, including push that reaches mobile devices over mobile networks (common when owners are humans), push that’s web service based (common when owners are IoT devices or institutions), push that uses email, push that uses snail mail, and so forth. The general agent spec does not constrain how these mechanisms work, except to say that they need to maintain the same level of security as other parts of the system.
 
-**Other Parties***
+**Other Parties**
+
 Agents will commonly communicate with one another. They may also be contacted by code that is not sovrin-centric; such code may have a variety of purposes and a variety of behavioral and design constraints. Agents should always be designed for robustness and security in these communications; they cannot assume that they will only be contacted by trustworthy parties.
 
 **Endpoints**
