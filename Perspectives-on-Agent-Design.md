@@ -74,7 +74,7 @@ The exact nature of each of these interactions is not specified in this high-lev
 
 In addition to these core and standard behaviors, particular agents may support advanced features that have meaning for their particular identity owners. These behaviors can be added in any fashion that suits the purpose, but supported features SHOULD be discoverable with the standard "Report available interfaces" feature, and should use standard naming and semantic versioning.
 
-Not all agent features are interactions. For example, agents might host an AI that acts on behalf of the owner; they might capture an audit trail of their own activities, or of login attempts by external parties; they might impute reputation to various entities; they might queue and even triage messages for their owner; they might detect patterns of fraud; they might interact with an escrow service. Some additional ideas for agent functionality are captured [here](https://docs.google.com/document/d/1TcnEp-BT5qWYnX0pKc5N-uXjQtZOK9mV7UNFHOPOSi8/edit). 
+Not all agent features are interactions. For example, agents might host an AI that acts on behalf of the owner; they might capture an audit trail of their own activities, or of login attempts by external parties; they might impute reputation to various entities; they might queue and even triage messages for their owner; they might detect patterns of fraud; they might interact with an escrow service...
 
 **Other Considerations**
 
