@@ -1,3 +1,12 @@
+# Note: this doc is somewhat obsolete
+It still contains a lot of good thinking, but we've seen over time that the wiki isn't the right place to discuss. We now have better information about agents in the following places:
+
+* [Indy SDK Getting Started Guide](https://github.com/hyperledger/indy-sdk/blob/master/doc/getting-started/getting-started.md) -- shows how to write agents using Indy's API
+* [How DIDs, Keys, Credentials, and Agents Work Together in Sovrin](https://docs.google.com/document/d/1hnQPEdfmAG-DnXGrDXowjc5J571pK7Ub4bWkUlzrH1Y/edit) -- covers the basics of how agents are authorized (despite "Sovrin" in the title, this document applies equally well to Indy)
+* [Sovrin Agent-to-Agent Communication](https://docs.google.com/presentation/d/1H7KKccqYB-2l8iknnSlGt7T_sBPLb9rfTkL-waSCux0/edit) -- covers some theory of how communication between agents works (despite "Sovrin" in the title, this document applies equally well to Indy)
+
+You can also chat with us over on chat.hyperledger.org, in the `#indy-agent` channel.
+
 **Definition**
 
 A Sovrin **_agent_** is a piece of software that acts as the proxy or servant of an identity owner. Ordinary people can have agents; agents can also be used by owners that are institutions or things (in the IoT sense).
