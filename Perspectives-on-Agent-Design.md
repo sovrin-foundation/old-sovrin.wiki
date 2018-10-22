@@ -7,6 +7,8 @@ It still contains a lot of good thinking, but we've seen over time that the wiki
 
 You can also chat with us over on chat.hyperledger.org, in the `#indy-agent` channel.
 
+# On to the original doc content:
+
 **Definition**
 
 A Sovrin **_agent_** is a piece of software that acts as the proxy or servant of an identity owner. Ordinary people can have agents; agents can also be used by owners that are institutions or things (in the IoT sense).
